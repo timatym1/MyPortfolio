@@ -1,79 +1,220 @@
-import { useEffect, useMemo, useState } from "react";
-import { ArrowDownRight, ArrowLeft, ArrowRight, ArrowUpRight, Atom, Check, ChevronUp, Code2, Copy, Database, Github, Menu, MessageCircle, Network, Orbit, Sparkles, Workflow, X } from "lucide-react";
+import { useMemo, useState } from "react";
+import {
+  ArrowDown, ArrowDownRight, ArrowRight, ArrowUpRight, Check, ChevronDown,
+  Copy, Database, Github, Layers3, Linkedin, Menu, MessageCircle, Play,
+  Radio, Sparkles, Terminal, X, Zap
+} from "lucide-react";
 
 type Project = {
-  id: string; number: string; title: string; category: "AI systems" | "Automation" | "Data";
-  eyebrow: string; summary: string; problem: string; built: string; explored: string;
-  stack: string[]; repo: string; visual: "qamqor" | "hr" | "mal";
+  id: string; index: string; name: string; type: string; year: string;
+  intro: string; challenge: string; solution: string; outcome: string;
+  stack: string[]; href: string; mark: string;
 };
-const projects: Project[] = [
-  { id:"qamqor",number:"01",title:"Qamqor AI",category:"AI systems",eyebrow:"CIVIC TECHNOLOGY / INTELLIGENCE",
-    summary:"A smarter way to surface, map, and make sense of campus problems.",
-    problem:"Campus issues can arrive as scattered, repetitive reports. Making them visible and actionable requires a shared picture of what is happening and where.",
-    built:"A full-stack campus reporting MVP with a map-led interface, public issue reports, supporting reports, and an admin moderation workflow.",
-    explored:"Hybrid AI-assisted category suggestions, location-aware duplicate discovery, input validation, secure admin sessions, and SQLite-backed data flows.",
-    stack:["React","TypeScript","Vite","Express","SQLite","Google GenAI","Leaflet"],repo:"https://github.com/timatym1/Qamqor-ai",visual:"qamqor" },
-  { id:"hr",number:"02",title:"HR Specialist Bot",category:"Automation",eyebrow:"RECRUITMENT / TELEGRAM AUTOMATION",
-    summary:"Recruitment workflows brought together inside a familiar messaging interface.",
-    problem:"Hiring workflows can fragment across conversations, spreadsheets, and manual follow-ups, making candidate discovery and coordination harder to manage.",
-    built:"A Telegram recruitment bot supporting candidate onboarding, vacancy publishing, candidate–vacancy matching, interview coordination, and creator administration.",
-    explored:"Conversation state with Redis, relational persistence with PostgreSQL and SQLAlchemy, scheduled jobs, spreadsheet synchronisation, and containerised services.",
-    stack:["Python","aiogram","PostgreSQL","SQLAlchemy","Redis","APScheduler","Docker"],repo:"https://github.com/timatym1/hr-specialist-bot",visual:"hr" },
-  { id:"mal",number:"03",title:"MyAnimeList / Data study",category:"Data",eyebrow:"DATA ENGINEERING / EXPLORATORY ANALYSIS",
-    summary:"From scraped catalogue data to a dataset ready for meaningful exploration.",
-    problem:"Raw web data is rarely analysis-ready: inconsistent types, missing values, messy text, and outliers can distort the picture.",
-    built:"A Python notebook workflow that collects anime catalogue records, cleans and enriches the dataset, then explores distributions and relationships through visual analysis.",
-    explored:"Paginated scraping with Requests and BeautifulSoup, type conversion, missing-value handling, IQR outlier filtering, feature engineering, and EDA.",
-    stack:["Python","Pandas","NumPy","Requests","BeautifulSoup","Matplotlib","Seaborn"],repo:"https://github.com/timatym1/Data-Analysis-MyAnimeList-",visual:"mal" }
-];
-const stackGroups = [
-  {label:"AI & intelligent systems",icon:Orbit,items:["Google GenAI","AI-assisted classification","Hybrid matching","Prompt design"]},
-  {label:"Languages & application",icon:Code2,items:["Python","TypeScript","React","Node.js","Express"]},
-  {label:"Data & infrastructure",icon:Database,items:["PostgreSQL","SQLite","Redis","Pandas","SQLAlchemy"]},
-  {label:"Tools & workflow",icon:Workflow,items:["Git & GitHub","Docker","Vite","Leaflet","Jupyter"]}
-];
-const categories = ["All work","AI systems","Automation","Data"];
 
-function ProjectArtwork({kind}:{kind:Project["visual"]}) {
-  if(kind==="qamqor") return <div className="artwork artwork-map" aria-label="Abstract map and connected report points"><div className="map-grid"/><svg viewBox="0 0 520 300" aria-hidden="true"><path d="M20 214 C100 184 92 102 180 118 S280 235 360 180 S435 72 510 84"/><path d="M40 45 C110 90 125 210 225 192 S330 52 480 245"/><path d="M90 290 C150 220 195 244 250 130 S380 32 450 28"/>{[["108","178"],["180","118"],["260","184"],["360","180"],["425","92"],["250","130"]].map(([cx,cy],i)=><g key={i}><circle cx={cx} cy={cy} r="12"/><circle className="pin-core" cx={cx} cy={cy} r="3.5"/></g>)}</svg><div className="map-readout"><span className="live-dot"/> CAMPUS SIGNAL / ACTIVE</div><div className="map-coordinate">43°14' N<br/>76°56' E</div></div>;
-  if(kind==="hr") return <div className="artwork artwork-hr" aria-label="Abstract candidate matching interface"><div className="hr-top"><span>talent / matching engine</span><span className="tiny-status">● SYNCED</span></div><div className="match-orbit"><div className="orbit-ring ring-a"/><div className="orbit-ring ring-b"/><div className="orbit-center"><Network size={29}/></div><i className="orbit-node node-a"/><i className="orbit-node node-b"/><i className="orbit-node node-c"/></div><div className="match-footer"><span>PROFILE SIGNAL</span><strong>candidate ↔ role</strong><span className="match-arrow">↗</span></div></div>;
-  return <div className="artwork artwork-data" aria-label="Abstract data analysis visualisation"><div className="data-label">ANALYSIS / 10K RECORDS</div><div className="bars">{[36,52,43,68,48,82,59,92,70,100,76,62,86,49,73,56,88,64,96,42].map((h,i)=><i key={i} style={{height:h+"%"}}/>)}</div><div className="data-axis"><span>RAW DATA</span><span>CLEANED DATA</span><span>INSIGHT</span></div><div className="data-note">signal over noise <ArrowUpRight size={14}/></div></div>;
+const projects: Project[] = [
+  {
+    id: "qamqor", index: "01", name: "Qamqor AI", type: "AI PRODUCT / CIVIC TECH", year: "2025",
+    intro: "Making local problems visible, understandable, and easier to act on.",
+    challenge: "Reports about campus issues can become scattered, repetitive, and difficult to prioritise. The challenge was to turn separate signals into a shared, useful picture.",
+    solution: "A map-led reporting experience with public submissions, supporting reports, moderation, and AI-assisted categorisation and duplicate discovery.",
+    outcome: "An end-to-end product exploration connecting a React interface, API, database, mapping, and model-assisted workflows.",
+    stack: ["React", "TypeScript", "Express", "SQLite", "Google GenAI", "Leaflet"],
+    href: "https://github.com/timatym1/Qamqor-ai", mark: "Q"
+  },
+  {
+    id: "hr", index: "02", name: "HR Specialist Bot", type: "AUTOMATION / TELEGRAM", year: "2025",
+    intro: "A recruitment workflow that lives where conversations already happen.",
+    challenge: "Candidate intake, vacancy publishing, matching, and interview coordination can involve too many disconnected manual steps.",
+    solution: "A Telegram bot that guides candidate onboarding, supports vacancy management, connects candidate profiles to roles, and helps coordinate interviews.",
+    outcome: "A modular Python workflow with persistent state, relational storage, scheduled tasks, and admin-facing operations.",
+    stack: ["Python", "aiogram", "PostgreSQL", "SQLAlchemy", "Redis", "Docker"],
+    href: "https://github.com/timatym1/hr-specialist-bot", mark: "H"
+  },
+  {
+    id: "data", index: "03", name: "Data Analysis Project", type: "DATA / EXPLORATION", year: "2024",
+    intro: "Turning inconsistent raw records into a dataset that can answer better questions.",
+    challenge: "Real-world datasets rarely arrive ready for analysis. Missing values, inconsistent formats, and unusual observations can hide the signal.",
+    solution: "A Python workflow covering collection, cleaning, type conversion, feature engineering, exploratory analysis, and visualisation.",
+    outcome: "A repeatable analysis process that makes data quality decisions visible before drawing conclusions.",
+    stack: ["Python", "Pandas", "NumPy", "BeautifulSoup", "Matplotlib", "Seaborn"],
+    href: "https://github.com/timatym1/Data-Analysis-MyAnimeList-", mark: "D"
+  }
+];
+
+const examples = [
+  "A student reports that the library Wi-Fi has been unstable for two days.",
+  "We need to shortlist candidates for a junior Python role.",
+  "Clean this dataset and explain which values need attention."
+];
+
+function analyseRequest(value: string) {
+  const text = value.toLowerCase();
+  const data = /data|dataset|csv|missing|values|clean|analysis|analyse|анализ|дерек/.test(text);
+  const hiring = /candidate|candidates|hire|hiring|recruit|vacancy|resume|cv|interview|кандидат|вакансия/.test(text);
+  const civic = /campus|library|wifi|wi-fi|issue|report|problem|broken|student|университет|кітапхана|мәселе/.test(text);
+  const route = data ? "DATA ANALYSIS" : hiring ? "WORKFLOW AUTOMATION" : civic ? "CIVIC SUPPORT" : "GENERAL ASSISTANT";
+  const intent = data ? "Prepare and inspect a dataset" : hiring ? "Coordinate a recruitment task" : civic ? "Understand and route a local issue" : "Clarify the request before taking action";
+  const steps = data
+    ? ["Inspect schema and data types", "Flag missing or inconsistent values", "Prepare a reproducible analysis"]
+    : hiring
+    ? ["Extract role and candidate requirements", "Check required profile information", "Route to the matching workflow"]
+    : civic
+    ? ["Identify issue category and location", "Check for similar reports", "Send to the relevant review queue"]
+    : ["Identify the user's goal", "Ask for missing context", "Choose the safest next action"];
+  return { route, intent, steps };
 }
+
 function App() {
-  const [activeFilter,setActiveFilter]=useState("All work");
-  const [activeProject,setActiveProject]=useState<Project|null>(null);
-  const [mobileOpen,setMobileOpen]=useState(false);
-  const [copied,setCopied]=useState(false);
-  const [activeStack,setActiveStack]=useState<string|null>(null);
-  const visibleProjects=useMemo(()=>projects.filter(p=>(activeFilter==="All work"||p.category===activeFilter)&&(!activeStack||p.stack.includes(activeStack)||p.stack.some(t=>t.toLowerCase().includes(activeStack.toLowerCase())))),[activeFilter,activeStack]);
-  useEffect(()=>{
-    const nodes=document.querySelectorAll<HTMLElement>("[data-reveal]");
-    if(window.matchMedia("(prefers-reduced-motion: reduce)").matches){nodes.forEach(n=>n.classList.add("is-visible"));return;}
-    const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add("is-visible");observer.unobserve(entry.target);}}),{threshold:.12});
-    nodes.forEach(n=>observer.observe(n));return()=>observer.disconnect();
-  },[]);
-  useEffect(()=>{
-    if(!activeProject)return;
-    const onKey=(e:KeyboardEvent)=>{if(e.key==="Escape")setActiveProject(null);};
-    document.addEventListener("keydown",onKey);document.body.style.overflow="hidden";
-    return()=>{document.removeEventListener("keydown",onKey);document.body.style.overflow="";};
-  },[activeProject]);
-  const copyEmail=async()=>{try{await navigator.clipboard.writeText("temirulanx@gmail.com");setCopied(true);window.setTimeout(()=>setCopied(false),1800);}catch{window.location.href="mailto:temirulanx@gmail.com";}};
-  const closeMenu=()=>setMobileOpen(false);
-  return <div className="site-shell"><div className="grain" aria-hidden="true"/>
-    <header className="site-header"><a className="wordmark" href="#top" aria-label="Temirulan, back to top">T<span>.</span></a><nav className={mobileOpen?"main-nav nav-open":"main-nav"} aria-label="Main navigation">{[["About","#about"],["Work","#work"],["Lab","#lab"],["Contact","#contact"]].map(([label,href])=><a key={label} href={href} onClick={closeMenu}>{label}</a>)}<a className="nav-github" href="https://github.com/timatym1" target="_blank" rel="noreferrer">GitHub <ArrowUpRight size={13}/></a></nav><button className="mobile-menu" onClick={()=>setMobileOpen(!mobileOpen)} aria-label={mobileOpen?"Close navigation":"Open navigation"} aria-expanded={mobileOpen}>{mobileOpen?<X size={21}/>:<Menu size={21}/>}</button></header>
-    <main id="top">
-      <section className="hero section-wrap"><div className="hero-copy"><div className="eyebrow"><span className="eyebrow-line"/> INDEPENDENT BUILDER / CENTRAL ASIA</div><h1>Curious by<br/>nature. <em>Built</em><br/>to <span className="outline-word">make</span><span className="hero-period">.</span></h1><div className="hero-bottom"><p className="hero-intro">I'm Temirulan — an aspiring AI engineer exploring the space between intelligent systems, useful software, and human problems.</p><a className="round-link" href="#work" aria-label="Explore selected work"><ArrowDownRight size={24}/></a></div></div>
-        <div className="hero-art" aria-label="Abstract orbital network illustration"><div className="art-index">FIG. 001 <span>— SYSTEMS IN MOTION</span></div><div className="hero-orbit orbit-one"/><div className="hero-orbit orbit-two"/><div className="hero-orbit orbit-three"/><div className="hero-core"><div className="core-inner"><Atom size={43} strokeWidth={1.1}/></div></div><span className="hero-satellite satellite-one"/><span className="hero-satellite satellite-two"/><span className="hero-satellite satellite-three"/><div className="orbit-caption caption-top">INTELLIGENCE<br/>IN / CONTEXT</div><div className="orbit-caption caption-bottom">IDEAS → SYSTEMS<br/>SYSTEMS → IMPACT</div><div className="art-cross cross-one">+</div><div className="art-cross cross-two">+</div></div><div className="hero-meta"><span>SCROLL TO EXPLORE</span><span>01 — 06 / PORTFOLIO 2026</span></div></section>
-      <section className="ticker" aria-label="Areas of interest"><div className="ticker-track"><span>ARTIFICIAL INTELLIGENCE</span><b>✳</b><span>DATA EXPLORATION</span><b>✳</b><span>PRODUCT THINKING</span><b>✳</b><span>HUMAN-CENTRED SYSTEMS</span><b>✳</b><span>ARTIFICIAL INTELLIGENCE</span><b>✳</b><span>DATA EXPLORATION</span><b>✳</b></div></section>
-      <section className="about section-wrap section-pad" id="about"><div className="section-kicker" data-reveal><span>01 / THE PERSON</span><span>ABOUT</span></div><div className="about-layout"><h2 data-reveal>Technology is<br/>interesting.<br/><em>What it changes</em><br/>is more.</h2><div className="about-copy" data-reveal><p className="about-lead">I like working where a technical challenge meets a real-world question.</p><p>My projects move between AI-assisted applications, workflow automation, and data analysis. I enjoy understanding a problem from the ground up, exploring the trade-offs, and turning the useful parts into something people can actually work with.</p><p>I'm currently developing my foundations in AI engineering, software architecture, and applied data work — one thoughtful build at a time.</p><a className="text-link" href="https://github.com/timatym1" target="_blank" rel="noreferrer">A little more on GitHub <ArrowUpRight size={15}/></a></div></div><div className="about-foot" data-reveal><span>BASED IN KAZAKHSTAN</span><span>LEARNING IN PUBLIC / BUILDING WITH INTENT</span></div></section>
-      <section className="work-section section-pad" id="work"><div className="section-wrap"><div className="section-kicker" data-reveal><span>02 / SELECTED BUILDS</span><span>2024 — 2026</span></div><div className="work-heading" data-reveal><h2>Proof of<br/><em>curiosity.</em></h2><p>A selection of things I've explored, built, broken down, and learned from. Each one starts with a question.</p></div><div className="work-controls" data-reveal><div className="filter-list" role="group" aria-label="Filter projects">{categories.map(category=><button key={category} className={activeFilter===category?"filter active":"filter"} onClick={()=>{setActiveFilter(category);setActiveStack(null);}}>{category}</button>)}</div>{activeStack&&<button className="clear-filter" onClick={()=>setActiveStack(null)}>Clear {activeStack} <X size={12}/></button>}</div>
-        <div className="project-list">{visibleProjects.map(project=><article className={"project-row project-"+project.visual} key={project.id} data-reveal><div className="project-visual"><ProjectArtwork kind={project.visual}/></div><div className="project-info"><div className="project-topline"><span>{project.number} / {project.eyebrow}</span><span className="project-category">{project.category}</span></div><h3>{project.title}</h3><p>{project.summary}</p><div className="project-tags">{project.stack.slice(0,4).map(tag=><button key={tag} onClick={()=>{setActiveStack(tag);setActiveFilter("All work");}} title={"Show projects using "+tag}>{tag}</button>)}</div><div className="project-actions"><button className="case-link" onClick={()=>setActiveProject(project)}>Explore case study <ArrowUpRight size={16}/></button><a href={project.repo} target="_blank" rel="noreferrer" aria-label={"Open "+project.title+" on GitHub"}><Github size={17}/></a></div></div></article>)}{visibleProjects.length===0&&<p className="empty-state">No projects match this stack yet. <button onClick={()=>setActiveStack(null)}>Show all work</button></p>}</div><div className="work-endnote"><span>THREE PROJECTS / THREE DIFFERENT ANGLES</span><span>MORE EXPERIMENTS IN PROGRESS <ArrowDownRight size={14}/></span></div></div></section>
-      <section className="stack-section section-pad" id="stack"><div className="section-wrap"><div className="section-kicker" data-reveal><span>03 / THE TOOLKIT</span><span>ALWAYS EVOLVING</span></div><div className="stack-intro" data-reveal><h2>Tools are<br/><em>the medium.</em></h2><p>A practical toolkit shaped by the problems in my projects. Select a technology to find where it appears in my work.</p></div><div className="stack-grid">{stackGroups.map((group,index)=>{const Icon=group.icon;return <div className="stack-group" key={group.label} data-reveal><div className="stack-group-head"><span>0{index+1}</span><Icon size={18}/></div><h3>{group.label}</h3><div className="stack-items">{group.items.map(item=><button key={item} className={activeStack===item?"stack-chip selected":"stack-chip"} onClick={()=>{setActiveStack(activeStack===item?null:item);setActiveFilter("All work");document.querySelector("#work")?.scrollIntoView({behavior:"smooth"});}}>{item}<ArrowUpRight size={11}/></button>)}</div></div>;})}</div><p className="stack-footnote"><span className="lime-dot"/> Skills grow through practice. This list reflects tools explored in the projects shown above.</p></div></section>
-      <section className="lab-section section-pad" id="lab"><div className="section-wrap"><div className="section-kicker" data-reveal><span>04 / OPEN QUESTIONS</span><span>THE LAB</span></div><div className="lab-layout"><div className="lab-title" data-reveal><div className="lab-stamp"><Sparkles size={15}/> NOTES FROM THE EDGE</div><h2>Still<br/>asking<br/><em>why?</em></h2><p>Not every question needs a finished product. Some deserve a closer look.</p></div><div className="lab-notes"><article className="lab-note" data-reveal><span>01 / INTELLIGENCE</span><div><h3>When should a system ask AI?</h3><p>Exploring hybrid approaches: clear rules for predictable cases, model assistance when ambiguity makes it valuable.</p></div><ArrowUpRight size={18}/></article><article className="lab-note" data-reveal><span>02 / INFORMATION</span><div><h3>How do we make messy data useful?</h3><p>Looking at the small decisions — missing values, outliers, feature design — that shape the quality of an analysis.</p></div><ArrowUpRight size={18}/></article><article className="lab-note" data-reveal><span>03 / SYSTEMS</span><div><h3>What makes automation dependable?</h3><p>Thinking about state, validation, failure paths, and the human hand-offs behind a smooth workflow.</p></div><ArrowUpRight size={18}/></article><div className="lab-aside" data-reveal><Orbit size={18}/><span>THE BEST BUILDS BEGIN WITH BETTER QUESTIONS.</span></div></div></div></div></section>
-      <section className="contact-section section-pad" id="contact"><div className="section-wrap"><div className="section-kicker" data-reveal><span>05 / MAKE A CONNECTION</span><span>CONTACT</span></div><div className="contact-layout" data-reveal><div><span className="contact-pretitle">HAVE A GOOD QUESTION?</span><h2>Let's make<br/><em>something</em><br/>matter.</h2></div><div className="contact-right"><p>I'm interested in thoughtful conversations, collaborative projects, and opportunities to keep learning by building.</p><button className="email-copy" onClick={copyEmail}><span>{copied?"EMAIL COPIED":"TEMIRULANX@GMAIL.COM"}</span>{copied?<Check size={18}/>:<Copy size={18}/>}</button><div className="contact-links"><a href="https://github.com/timatym1" target="_blank" rel="noreferrer"><Github size={16}/> GitHub <ArrowUpRight size={13}/></a><a href="https://t.me/timatym1" target="_blank" rel="noreferrer"><MessageCircle size={16}/> Telegram <ArrowUpRight size={13}/></a><a href="mailto:temirulanx@gmail.com"><ArrowRight size={16}/> Email <ArrowUpRight size={13}/></a></div></div></div><footer className="site-footer"><a className="wordmark footer-mark" href="#top">T<span>.</span></a><span>DESIGNED WITH CURIOSITY / BUILT WITH INTENT</span><a href="#top">BACK TO TOP <ChevronUp size={13}/></a><span>© 2026 TEMIRULAN</span></footer></div></section>
-    </main>
-    {activeProject&&<div className="modal-backdrop" role="presentation" onMouseDown={event=>{if(event.target===event.currentTarget)setActiveProject(null);}}><section className="case-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title"><div className="modal-top"><span>CASE STUDY / {activeProject.number}</span><button onClick={()=>setActiveProject(null)} aria-label="Close case study"><X size={20}/></button></div><div className="modal-art"><ProjectArtwork kind={activeProject.visual}/></div><div className="modal-content"><span className="eyebrow">{activeProject.eyebrow}</span><h2 id="modal-title">{activeProject.title}</h2><p className="modal-summary">{activeProject.summary}</p><div className="case-details"><div><span>THE PROBLEM</span><p>{activeProject.problem}</p></div><div><span>WHAT I BUILT</span><p>{activeProject.built}</p></div><div><span>TECHNICAL EXPLORATION</span><p>{activeProject.explored}</p></div></div><div className="modal-stack"><span>TECHNOLOGIES</span><div>{activeProject.stack.map(tag=><span key={tag}>{tag}</span>)}</div></div><a className="modal-source" href={activeProject.repo} target="_blank" rel="noreferrer">Explore source on GitHub <ArrowUpRight size={16}/></a></div><div className="modal-bottom"><button onClick={()=>setActiveProject(null)}><ArrowLeft size={15}/> Back to portfolio</button><span>END OF CASE STUDY</span></div></section></div>}
-  </div>;
+  const [mobileOpen, setMobileOpen] = useState(false);
+  const [activeProject, setActiveProject] = useState<Project | null>(null);
+  const [prompt, setPrompt] = useState(examples[0]);
+  const [ran, setRan] = useState(true);
+  const [cleaning, setCleaning] = useState([true, true, false]);
+  const [copied, setCopied] = useState(false);
+  const [filter, setFilter] = useState("ALL");
+
+  const analysis = useMemo(() => analyseRequest(prompt), [prompt]);
+  const visibleProjects = projects.filter(p => filter === "ALL" || p.type.includes(filter));
+  const cleanedCount = cleaning.filter(Boolean).length;
+  const email = "temirulanx@gmail.com";
+
+  const copyEmail = async () => {
+    try { await navigator.clipboard.writeText(email); setCopied(true); window.setTimeout(() => setCopied(false), 1600); }
+    catch { window.location.href = "mailto:" + email; }
+  };
+
+  return (
+    <div className="portfolio">
+      <div className="noise" aria-hidden="true" />
+      <header className="topbar">
+        <a className="brand" href="#home" aria-label="Temirulan home">T<span>/</span></a>
+        <div className="topbar-mid"><span className="status-dot" /> AVAILABLE FOR INTERESTING BUILDS</div>
+        <button className="menu-toggle" onClick={() => setMobileOpen(!mobileOpen)} aria-label="Toggle menu">{mobileOpen ? <X /> : <Menu />}</button>
+        <nav className={mobileOpen ? "nav-links open" : "nav-links"}>
+          <a href="#work" onClick={() => setMobileOpen(false)}>WORK <span>01</span></a>
+          <a href="#playground" onClick={() => setMobileOpen(false)}>PLAYGROUND <span>02</span></a>
+          <a href="#about" onClick={() => setMobileOpen(false)}>ABOUT <span>03</span></a>
+          <a className="nav-contact" href="#contact" onClick={() => setMobileOpen(false)}>LET'S TALK <ArrowUpRight size={14}/></a>
+        </nav>
+      </header>
+
+      <main id="home">
+        <section className="hero page-pad">
+          <div className="hero-topline"><span>INDEPENDENT DEVELOPER / KAZAKHSTAN</span><span>PORTFOLIO — 2026</span></div>
+          <div className="hero-grid">
+            <div className="hero-copy">
+              <div className="eyebrow"><span className="eyebrow-mark">✳</span> BUILDING AT THE EDGE OF AI & SOFTWARE</div>
+              <h1>Ideas into<br/><span className="hero-outline">intelligent</span><br/>things<span className="hero-dot">.</span></h1>
+              <div className="hero-bottom">
+                <p>I'm <strong>Temirulan</strong> — an aspiring AI engineer exploring how intelligent systems, thoughtful software, and useful data can solve real problems.</p>
+                <a className="circle-cta" href="#work" aria-label="Explore work"><ArrowDownRight size={24}/></a>
+              </div>
+            </div>
+            <div className="hero-visual" aria-label="Abstract system architecture illustration">
+              <div className="visual-head"><span>FIG. 001 / SYSTEM MAP</span><span>43° 14' N · 76° 56' E</span></div>
+              <div className="visual-canvas">
+                <div className="visual-grid" />
+                <div className="visual-orbit orbit-a" /><div className="visual-orbit orbit-b" /><div className="visual-orbit orbit-c" />
+                <div className="visual-core"><span>AI</span><i /></div>
+                <div className="visual-node n1"><span>INPUT</span></div><div className="visual-node n2"><span>MODEL</span></div><div className="visual-node n3"><span>OUTPUT</span></div>
+                <svg className="visual-lines" viewBox="0 0 500 500" aria-hidden="true"><path d="M90 145 L250 250 L410 150 M250 250 L390 380 M250 250 L95 380" /></svg>
+                <span className="visual-coord coord-a">01 / CONTEXT</span><span className="visual-coord coord-b">02 / REASONING</span><span className="visual-coord coord-c">03 / ACTION</span>
+              </div>
+              <div className="visual-foot"><span>FROM SIGNAL TO SYSTEM</span><span className="visual-live"><i/> LOCAL / ONLINE</span></div>
+            </div>
+          </div>
+          <div className="hero-footer"><span>SCROLL TO EXPLORE <ArrowDown size={13}/></span><span>AI ENGINEERING · PRODUCT THINKING · DATA</span></div>
+        </section>
+
+        <div className="marquee"><div className="marquee-track"><span>THINK DEEPLY</span><b>✳</b><span>BUILD USEFULLY</span><b>✳</b><span>LEARN CONSTANTLY</span><b>✳</b><span>THINK DEEPLY</span><b>✳</b><span>BUILD USEFULLY</span><b>✳</b><span>LEARN CONSTANTLY</span><b>✳</b></div></div>
+
+        <section className="work page-pad" id="work">
+          <div className="section-top"><span>01 — SELECTED WORK</span><span>THINGS MADE / LESSONS LEARNED</span></div>
+          <div className="section-heading"><h2>Selected<br/><em>experiments.</em></h2><p>Not just what I built — but the problem behind it, the decisions inside it, and what I learned along the way.</p></div>
+          <div className="work-toolbar">
+            <div className="filter-tabs" aria-label="Filter projects">
+              {["ALL", "AI PRODUCT", "AUTOMATION", "DATA"].map(f => <button key={f} className={filter === f ? "active" : ""} onClick={() => setFilter(f)}>{f}</button>)}
+            </div>
+            <span>03 PROJECTS / 03 DOMAINS</span>
+          </div>
+          <div className="project-grid">
+            {visibleProjects.map(p => (
+              <article className={"project-card project-" + p.id} key={p.id}>
+                <div className="project-card-top"><span>{p.index} / {p.type}</span><span>{p.year}</span></div>
+                <div className={"project-art art-" + p.id}>
+                  {p.id === "qamqor" ? <><div className="art-map-lines"/><div className="map-pin pin-one"/><div className="map-pin pin-two"/><div className="map-pin pin-three"/><div className="art-label">CAMPUS / SIGNAL MAP</div><div className="art-stats"><b>01</b><span>REPORT<br/>FLOW</span></div></> :
+                  p.id === "hr" ? <><div className="art-halo halo-one"/><div className="art-halo halo-two"/><div className="art-hub"><Layers3 size={31}/></div><div className="art-pill pill-a">CANDIDATE</div><div className="art-pill pill-b">ROLE</div><div className="art-pill pill-c">MATCH</div><div className="art-label">WORKFLOW / CONNECTED</div></> :
+                  <><div className="data-graph">{[30,58,42,78,49,88,61,95,70,48,83,56,100,67,42,76,53,89].map((n,i)=><i key={i} style={{height:n+"%"}} />)}</div><div className="art-label">DATASET / TRANSFORMED</div><div className="art-stats"><b>↗</b><span>RAW →<br/>INSIGHT</span></div></>}
+                </div>
+                <div className="project-card-body"><div className="project-name-row"><h3>{p.name}</h3><span className="project-mark">{p.mark}</span></div><p>{p.intro}</p><div className="project-stack">{p.stack.slice(0,4).map(s=><span key={s}>{s}</span>)}</div><button className="case-button" onClick={() => setActiveProject(p)}>EXPLORE PROJECT <ArrowUpRight size={16}/></button></div>
+              </article>
+            ))}
+          </div>
+          <div className="work-bottom"><span>MORE BUILDS IN PROGRESS</span><a href="https://github.com/timatym1" target="_blank" rel="noreferrer">VIEW GITHUB <ArrowUpRight size={14}/></a></div>
+        </section>
+
+        <section className="playground page-pad" id="playground">
+          <div className="section-top"><span>02 — INTERACTIVE PLAYGROUND</span><span>LOCAL DEMO / NO API REQUIRED</span></div>
+          <div className="playground-heading"><div><div className="eyebrow"><Sparkles size={14}/> SYSTEMS, MADE VISIBLE</div><h2>Give it a signal.<br/><em>See the system think.</em></h2></div><p>A tiny routing prototype inspired by the kinds of workflows I like building. Change the input and watch the request move through a simple decision pipeline.</p></div>
+          <div className="playground-shell">
+            <div className="playground-bar"><span><Terminal size={14}/> SIGNAL ROUTER / v0.1</span><span className="window-dots"><i/><i/><i/></span><span>DEMO ENVIRONMENT</span></div>
+            <div className="playground-content">
+              <div className="play-input">
+                <label htmlFor="signal-input">01 / INCOMING REQUEST</label>
+                <textarea id="signal-input" value={prompt} onChange={e => {setPrompt(e.target.value);setRan(false);}} maxLength={240} placeholder="Describe a request or a problem..." />
+                <div className="prompt-examples"><span>TRY AN EXAMPLE</span>{examples.map((e,i)=><button key={i} onClick={()=>{setPrompt(e);setRan(true);}}>0{i+1}</button>)}</div>
+                <button className="run-button" onClick={()=>setRan(true)}><Play size={14} fill="currentColor"/> RUN ROUTER <ArrowUpRight size={15}/></button>
+                <span className="demo-note">Illustrative rule-based demo — not a live AI model.</span>
+              </div>
+              <div className="pipeline">
+                <div className="pipeline-head"><span>02 / PROCESSING PIPELINE</span><span className="pipeline-status"><i/> {ran ? "COMPLETE" : "INPUT CHANGED"}</span></div>
+                <div className="pipeline-steps">
+                  {["RECEIVE", "CLASSIFY", "ROUTE"].map((s,i)=><div className="pipeline-step" key={s}><span className="step-num">0{i+1}</span><div><b>{s}</b><small>{i===0?"Text received":i===1?"Intent signals detected":"Workflow selected"}</small></div><Check size={14}/></div>)}
+                </div>
+                <div className="route-result"><span>SELECTED ROUTE</span><strong>{analysis.route}</strong><p>{analysis.intent}</p></div>
+                <div className="next-steps"><span>PROPOSED NEXT STEPS</span>{analysis.steps.map((s,i)=><div key={s}><b>0{i+1}</b>{s}</div>)}</div>
+              </div>
+            </div>
+            <div className="playground-foot"><span><i/> RUNS ENTIRELY IN YOUR BROWSER</span><span>INPUT IS NOT SENT TO A SERVER</span></div>
+          </div>
+        </section>
+
+        <section className="data-lab page-pad">
+          <div className="section-top"><span>03 — DATA LAB</span><span>INTERACTIVE DATA CLEANING</span></div>
+          <div className="data-lab-grid">
+            <div className="data-lab-copy"><div className="eyebrow"><Database size={14}/> SMALL DATA, CLEAR DECISIONS</div><h2>Clean the noise.<br/><em>Keep the signal.</em></h2><p>Data work is more than making charts. Explore how common cleaning steps change a small illustrative dataset before analysis.</p><div className="clean-controls">
+              {[["Missing values","Fill empty fields"],["Normalise formats","Standardise categories"],["Flag outliers","Mark unusual values"]].map(([name,desc],i)=><label className="clean-toggle" key={name}><span><b>{name}</b><small>{desc}</small></span><input type="checkbox" checked={cleaning[i]} onChange={e=>setCleaning(old=>old.map((v,j)=>i===j?e.target.checked:v))}/><i/></label>)}
+            </div></div>
+            <div className="data-console">
+              <div className="console-top"><span><Terminal size={14}/> SAMPLE.CSV</span><span>PREVIEW / 05 ROWS</span></div>
+              <div className="data-table-wrap"><table><thead><tr><th>ID</th><th>CATEGORY</th><th>SCORE</th><th>STATUS</th></tr></thead><tbody>
+                <tr><td>001</td><td>Support</td><td>84</td><td><span className="cell-ok">VALID</span></td></tr>
+                <tr><td>002</td><td>{cleaning[1]?"Research":"research "}</td><td>76</td><td><span className="cell-ok">VALID</span></td></tr>
+                <tr><td>003</td><td>Support</td><td>{cleaning[0]?"— → 68":"—"}</td><td><span className={cleaning[0]?"cell-fixed":"cell-warn"}>{cleaning[0]?"FILLED":"MISSING"}</span></td></tr>
+                <tr><td>004</td><td>Analysis</td><td className={cleaning[2]?"cell-alert":""}>{cleaning[2]?"142 ⚑":"142"}</td><td><span className={cleaning[2]?"cell-warn":"cell-ok"}>{cleaning[2]?"FLAGGED":"VALID"}</span></td></tr>
+                <tr><td>005</td><td>Research</td><td>91</td><td><span className="cell-ok">VALID</span></td></tr>
+              </tbody></table></div>
+              <div className="console-metrics"><div><span>ACTIVE STEPS</span><b>{cleanedCount}<small> / 3</small></b></div><div><span>ROWS REVIEWED</span><b>05</b></div><div><span>DATA QUALITY</span><b>{cleanedCount===3?"IMPROVED":cleanedCount===0?"RAW":"IN REVIEW"}</b></div></div>
+              <p className="console-caption">Illustrative sample only. Values and transformations are shown to explain the workflow, not to report project results.</p>
+            </div>
+          </div>
+        </section>
+
+        <section className="about page-pad" id="about">
+          <div className="section-top"><span>04 — THE PERSON BEHIND THE BUILDS</span><span>ABOUT / 2026</span></div>
+          <div className="about-grid"><h2>Curiosity is<br/>the <em>engine.</em></h2><div className="about-text"><p className="about-lead">I’m interested in the space between a difficult problem and a useful solution.</p><p>My work so far has moved through AI-assisted applications, workflow automation, and exploratory data analysis. I enjoy understanding how a system behaves, where it can fail, and how to make it clearer for the person using it.</p><p>I’m still learning, still experimenting, and building a stronger foundation in AI engineering one project at a time.</p><div className="principles"><span><Zap size={15}/> BUILD WITH INTENT</span><span><Radio size={15}/> STAY CURIOUS</span><span><Layers3 size={15}/> THINK IN SYSTEMS</span></div></div></div>
+        </section>
+
+        <section className="contact page-pad" id="contact">
+          <div className="contact-top"><span>05 — OPEN CHANNEL</span><span>GOOD IDEAS START WITH A MESSAGE</span></div>
+          <div className="contact-main"><div><div className="eyebrow"><span className="eyebrow-mark">✳</span> HAVE SOMETHING INTERESTING?</div><h2>Let's build<br/><em>what's next.</em></h2></div><div className="contact-side"><p>Open to thoughtful conversations, collaborative experiments, and opportunities to learn by building.</p><button className="email-button" onClick={copyEmail}><span>{copied ? "COPIED TO CLIPBOARD" : email}</span>{copied ? <Check size={18}/> : <Copy size={18}/>}</button><div className="social-links"><a href="https://github.com/timatym1" target="_blank" rel="noreferrer"><Github size={16}/> GITHUB <ArrowUpRight size={13}/></a><a href="https://t.me/timatym1" target="_blank" rel="noreferrer"><MessageCircle size={16}/> TELEGRAM <ArrowUpRight size={13}/></a><a href={"mailto:"+email}><ArrowUpRight size={16}/> EMAIL</a></div></div></div>
+          <footer className="footer"><a className="brand" href="#home">T<span>/</span></a><span>DESIGNED TO THINK / BUILT TO LEARN</span><a href="#home">BACK TO TOP ↑</a><span>© 2026 TEMIRULAN</span></footer>
+        </section>
+      </main>
+
+      {activeProject && <div className="modal-overlay" role="presentation" onMouseDown={e=>{if(e.target===e.currentTarget)setActiveProject(null);}}><section className="project-modal" role="dialog" aria-modal="true" aria-labelledby="modal-name"><div className="modal-head"><span>PROJECT FILE / {activeProject.index}</span><button onClick={()=>setActiveProject(null)} aria-label="Close project"><X size={20}/></button></div><div className="modal-body"><span className="eyebrow">{activeProject.type} / {activeProject.year}</span><h2 id="modal-name">{activeProject.name}</h2><p className="modal-intro">{activeProject.intro}</p><div className="modal-section"><span>THE CHALLENGE</span><p>{activeProject.challenge}</p></div><div className="modal-section"><span>THE APPROACH</span><p>{activeProject.solution}</p></div><div className="modal-section"><span>WHAT IT EXPLORES</span><p>{activeProject.outcome}</p></div><div className="modal-tags">{activeProject.stack.map(s=><span key={s}>{s}</span>)}</div><a className="modal-github" href={activeProject.href} target="_blank" rel="noreferrer">OPEN SOURCE REPOSITORY <ArrowUpRight size={16}/></a></div></section></div>}
+    </div>
+  );
 }
+
 export default App;
