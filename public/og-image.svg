@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#18201b"/><stop offset="1" stop-color="#101311"/></linearGradient></defs>
+  <rect width="1200" height="630" fill="url(#g)"/>
+  <circle cx="930" cy="310" r="205" fill="none" stroke="#8ba9ff" stroke-opacity=".28" stroke-width="2"/>
+  <circle cx="930" cy="310" r="145" fill="none" stroke="#c8f36a" stroke-opacity=".45" stroke-width="2" stroke-dasharray="8 12"/>
+  <circle cx="930" cy="310" r="68" fill="#c8f36a" fill-opacity=".12" stroke="#c8f36a"/>
+  <text x="930" y="328" fill="#c8f36a" font-family="Arial,sans-serif" font-size="58" font-weight="700" text-anchor="middle">AI</text>
+  <text x="90" y="130" fill="#c8f36a" font-family="Arial,sans-serif" font-size="22" letter-spacing="6">PORTFOLIO / 2026</text>
+  <text x="90" y="300" fill="#eef1ec" font-family="Arial,sans-serif" font-size="100" font-weight="700">Temirulan</text>
+  <text x="90" y="385" fill="#eef1ec" font-family="Arial,sans-serif" font-size="46">Aspiring AI Engineer</text>
+  <text x="90" y="485" fill="#a5b0a8" font-family="Arial,sans-serif" font-size="25">Intelligent systems · Automation · Data</text>
+</svg>
