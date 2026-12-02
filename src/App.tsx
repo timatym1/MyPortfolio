@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { projects, type Project } from "./data/projects";
-import { analyseRequest } from "./lib/analyseRequest";
+import { analyseRequest } from "./lib/analyseRequest.js";
 import {
   ArrowDown, ArrowDownRight, ArrowUpRight, Check,
   Copy, Database, Github, Layers3, Menu, MessageCircle, Play,
