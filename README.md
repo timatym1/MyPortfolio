@@ -10,6 +10,7 @@ npm run dev
 
 ## Quality checks
 ```bash
+npm run test
 npm run typecheck
 npm run build
 ```
