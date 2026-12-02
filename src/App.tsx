@@ -1,45 +1,11 @@
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
+import { projects, type Project } from "./data/projects";
+import { analyseRequest } from "./lib/analyseRequest";
 import {
   ArrowDown, ArrowDownRight, ArrowUpRight, Check,
   Copy, Database, Github, Layers3, Menu, MessageCircle, Play,
   Radio, Sparkles, Terminal, X, Zap
 } from "lucide-react";
-
-type Project = {
-  id: string; index: string; name: string; type: string; year: string;
-  intro: string; challenge: string; solution: string; outcome: string;
-  stack: string[]; href: string; mark: string;
-};
-
-const projects: Project[] = [
-  {
-    id: "qamqor", index: "01", name: "Qamqor AI", type: "AI PRODUCT / CIVIC TECH", year: "2025",
-    intro: "Making local problems visible, understandable, and easier to act on.",
-    challenge: "Reports about campus issues can become scattered, repetitive, and difficult to prioritise. The challenge was to turn separate signals into a shared, useful picture.",
-    solution: "A map-led reporting experience with public submissions, supporting reports, moderation, and AI-assisted categorisation and duplicate discovery.",
-    outcome: "An end-to-end product exploration connecting a React interface, API, database, mapping, and model-assisted workflows.",
-    stack: ["React", "TypeScript", "Express", "SQLite", "Google GenAI", "Leaflet"],
-    href: "https://github.com/timatym1/Qamqor-ai", mark: "Q"
-  },
-  {
-    id: "hr", index: "02", name: "HR Specialist Bot", type: "AUTOMATION / TELEGRAM", year: "2025",
-    intro: "A recruitment workflow that lives where conversations already happen.",
-    challenge: "Candidate intake, vacancy publishing, matching, and interview coordination can involve too many disconnected manual steps.",
-    solution: "A Telegram bot that guides candidate onboarding, supports vacancy management, connects candidate profiles to roles, and helps coordinate interviews.",
-    outcome: "A modular Python workflow with persistent state, relational storage, scheduled tasks, and admin-facing operations.",
-    stack: ["Python", "aiogram", "PostgreSQL", "SQLAlchemy", "Redis", "Docker"],
-    href: "https://github.com/timatym1/hr-specialist-bot", mark: "H"
-  },
-  {
-    id: "data", index: "03", name: "Data Analysis Project", type: "DATA / EXPLORATION", year: "2024",
-    intro: "Turning inconsistent raw records into a dataset that can answer better questions.",
-    challenge: "Real-world datasets rarely arrive ready for analysis. Missing values, inconsistent formats, and unusual observations can hide the signal.",
-    solution: "A Python workflow covering collection, cleaning, type conversion, feature engineering, exploratory analysis, and visualisation.",
-    outcome: "A repeatable analysis process that makes data quality decisions visible before drawing conclusions.",
-    stack: ["Python", "Pandas", "NumPy", "BeautifulSoup", "Matplotlib", "Seaborn"],
-    href: "https://github.com/timatym1/Data-Analysis-MyAnimeList-", mark: "D"
-  }
-];
 
 const examples = [
   "A student reports that the library Wi-Fi has been unstable for two days.",
@@ -47,22 +13,7 @@ const examples = [
   "Clean this dataset and explain which values need attention."
 ];
 
-function analyseRequest(value: string) {
-  const text = value.toLowerCase();
-  const data = /data|dataset|csv|missing|values|clean|analysis|analyse|анализ|дерек/.test(text);
-  const hiring = /candidate|candidates|hire|hiring|recruit|vacancy|resume|cv|interview|кандидат|вакансия/.test(text);
-  const civic = /campus|library|wifi|wi-fi|issue|report|problem|broken|student|университет|кітапхана|мәселе/.test(text);
-  const route = data ? "DATA ANALYSIS" : hiring ? "WORKFLOW AUTOMATION" : civic ? "CIVIC SUPPORT" : "GENERAL ASSISTANT";
-  const intent = data ? "Prepare and inspect a dataset" : hiring ? "Coordinate a recruitment task" : civic ? "Understand and route a local issue" : "Clarify the request before taking action";
-  const steps = data
-    ? ["Inspect schema and data types", "Flag missing or inconsistent values", "Prepare a reproducible analysis"]
-    : hiring
-    ? ["Extract role and candidate requirements", "Check required profile information", "Route to the matching workflow"]
-    : civic
-    ? ["Identify issue category and location", "Check for similar reports", "Send to the relevant review queue"]
-    : ["Identify the user's goal", "Ask for missing context", "Choose the safest next action"];
-  return { route, intent, steps };
-}
+
 
 function App() {
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -73,9 +24,73 @@ function App() {
   const [cleaning, setCleaning] = useState([true, true, false]);
   const [copied, setCopied] = useState(false);
   const [filter, setFilter] = useState("ALL");
+  const menuButtonRef = useRef<HTMLButtonElement>(null);
+  const modalCloseButtonRef = useRef<HTMLButtonElement>(null);
+  const modalDialogRef = useRef<HTMLElement>(null);
+  const previousFocusRef = useRef<HTMLElement | null>(null);
 
   const analysis = useMemo(() => analyseRequest(submittedPrompt), [submittedPrompt]);
-  const visibleProjects = projects.filter(p => filter === "ALL" || p.type.includes(filter));
+  const visibleProjects = projects.filter(p => filter === "ALL" || p.category === filter);
+
+  useEffect(() => {
+    if (!mobileOpen) return;
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    const handleEscape = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        setMobileOpen(false);
+        menuButtonRef.current?.focus();
+      }
+    };
+    document.addEventListener("keydown", handleEscape);
+    return () => {
+      document.removeEventListener("keydown", handleEscape);
+      document.body.style.overflow = previousOverflow;
+    };
+  }, [mobileOpen]);
+
+  useEffect(() => {
+    if (!activeProject) return;
+    previousFocusRef.current = document.activeElement instanceof HTMLElement
+      ? document.activeElement
+      : null;
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    modalCloseButtonRef.current?.focus();
+
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        event.preventDefault();
+        setActiveProject(null);
+        return;
+      }
+      if (event.key !== "Tab") return;
+      const dialog = modalDialogRef.current;
+      const focusable = dialog?.querySelectorAll<HTMLElement>(
+        'a[href], button:not([disabled]), input:not([disabled]), textarea:not([disabled]), select:not([disabled]), [tabindex]:not([tabindex="-1"])'
+      );
+      if (!focusable?.length) {
+        event.preventDefault();
+        dialog?.focus();
+        return;
+      }
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault();
+        first.focus();
+      }
+    };
+    document.addEventListener("keydown", handleKeyDown);
+    return () => {
+      document.removeEventListener("keydown", handleKeyDown);
+      document.body.style.overflow = previousOverflow;
+      previousFocusRef.current?.focus();
+    };
+  }, [activeProject]);
   const cleanedCount = cleaning.filter(Boolean).length;
   const email = "temirulanx@gmail.com";
 
@@ -90,8 +105,8 @@ function App() {
       <header className="topbar">
         <a className="brand" href="#home" aria-label="Temirulan home">T<span>/</span></a>
         <div className="topbar-mid"><span className="status-dot" /> AVAILABLE FOR INTERESTING BUILDS</div>
-        <button className="menu-toggle" onClick={() => setMobileOpen(!mobileOpen)} aria-label="Toggle menu">{mobileOpen ? <X /> : <Menu />}</button>
-        <nav className={mobileOpen ? "nav-links open" : "nav-links"}>
+        <button ref={menuButtonRef} className="menu-toggle" onClick={() => setMobileOpen(!mobileOpen)} aria-label={mobileOpen ? "Close navigation menu" : "Open navigation menu"} aria-expanded={mobileOpen} aria-controls="primary-navigation">{mobileOpen ? <X /> : <Menu />}</button>
+        <nav id="primary-navigation" className={mobileOpen ? "nav-links open" : "nav-links"} aria-label="Primary navigation">
           <a href="#work" onClick={() => setMobileOpen(false)}>WORK <span>01</span></a>
           <a href="#playground" onClick={() => setMobileOpen(false)}>PLAYGROUND <span>02</span></a>
           <a href="#about" onClick={() => setMobileOpen(false)}>ABOUT <span>03</span></a>
@@ -133,7 +148,7 @@ function App() {
           <div className="section-top"><span>01 — SELECTED WORK</span><span>THINGS MADE / LESSONS LEARNED</span></div>
           <div className="section-heading"><h2>Selected<br/><em>experiments.</em></h2><p>Not just what I built — but the problem behind it, the decisions inside it, and what I learned along the way.</p></div>
           <div className="work-toolbar">
-            <div className="filter-tabs" aria-label="Filter projects">
+            <div className="filter-tabs" role="group" aria-label="Filter projects">
               {["ALL", "AI PRODUCT", "AUTOMATION", "DATA"].map(f => <button key={f} className={filter === f ? "active" : ""} onClick={() => setFilter(f)}>{f}</button>)}
             </div>
             <span>03 PROJECTS / 03 DOMAINS</span>
@@ -213,7 +228,7 @@ function App() {
         </section>
       </main>
 
-      {activeProject && <div className="modal-overlay" role="presentation" onMouseDown={e=>{if(e.target===e.currentTarget)setActiveProject(null);}}><section className="project-modal" role="dialog" aria-modal="true" aria-labelledby="modal-name"><div className="modal-head"><span>PROJECT FILE / {activeProject.index}</span><button onClick={()=>setActiveProject(null)} aria-label="Close project"><X size={20}/></button></div><div className="modal-body"><span className="eyebrow">{activeProject.type} / {activeProject.year}</span><h2 id="modal-name">{activeProject.name}</h2><p className="modal-intro">{activeProject.intro}</p><div className="modal-section"><span>THE CHALLENGE</span><p>{activeProject.challenge}</p></div><div className="modal-section"><span>THE APPROACH</span><p>{activeProject.solution}</p></div><div className="modal-section"><span>WHAT IT EXPLORES</span><p>{activeProject.outcome}</p></div><div className="modal-tags">{activeProject.stack.map(s=><span key={s}>{s}</span>)}</div><a className="modal-github" href={activeProject.href} target="_blank" rel="noreferrer">OPEN SOURCE REPOSITORY <ArrowUpRight size={16}/></a></div></section></div>}
+      {activeProject && <div className="modal-overlay" role="presentation" onMouseDown={e=>{if(e.target===e.currentTarget)setActiveProject(null);}}><section ref={modalDialogRef} className="project-modal" role="dialog" aria-modal="true" aria-labelledby="modal-name" tabIndex={-1}><div className="modal-head"><span>PROJECT FILE / {activeProject.index}</span><button ref={modalCloseButtonRef} onClick={()=>setActiveProject(null)} aria-label="Close project"><X size={20}/></button></div><div className="modal-body"><span className="eyebrow">{activeProject.type} / {activeProject.year}</span><h2 id="modal-name">{activeProject.name}</h2><p className="modal-intro">{activeProject.intro}</p><div className="modal-section"><span>THE CHALLENGE</span><p>{activeProject.challenge}</p></div><div className="modal-section"><span>THE APPROACH</span><p>{activeProject.solution}</p></div><div className="modal-section"><span>WHAT IT EXPLORES</span><p>{activeProject.outcome}</p></div><div className="modal-tags">{activeProject.stack.map(s=><span key={s}>{s}</span>)}</div><a className="modal-github" href={activeProject.href} target="_blank" rel="noreferrer">OPEN SOURCE REPOSITORY <ArrowUpRight size={16}/></a></div></section></div>}
     </div>
   );
 }
