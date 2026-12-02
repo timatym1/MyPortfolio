@@ -1,8 +1,14 @@
 # Temirulan — AI Engineer Portfolio
 
-An editorial, responsive portfolio built with React, TypeScript, and Vite.\n\n**Live site:** https://temirulan-ai-portfolio.vercel.app/
+An editorial, responsive portfolio built with React, TypeScript, and Vite.
 
-## Project quality\n\nThe portfolio includes keyboard-accessible project dialogs, a mobile navigation menu with scroll locking, reduced-motion support, structured metadata, and focused tests for the local routing demo.\n\n## Run locally
+**Live site:** https://temirulan-ai-portfolio.vercel.app/
+
+## Project quality
+
+The portfolio includes keyboard-accessible project dialogs, a mobile navigation menu with scroll locking, reduced-motion support, structured metadata, and focused tests for the local routing demo.
+
+## Run locally
 ```bash
 npm install
 npm run dev
