@@ -149,7 +149,7 @@ function App() {
           <div className="section-heading"><h2>Selected<br/><em>experiments.</em></h2><p>Not just what I built — but the problem behind it, the decisions inside it, and what I learned along the way.</p></div>
           <div className="work-toolbar">
             <div className="filter-tabs" role="group" aria-label="Filter projects">
-              {["ALL", "AI PRODUCT", "AUTOMATION", "DATA"].map(f => <button key={f} className={filter === f ? "active" : ""} onClick={() => setFilter(f)}>{f}</button>)}
+              {["ALL", "AI PRODUCT", "AUTOMATION", "DATA"].map(f => <button key={f} className={filter === f ? "active" : ""} onClick={() => setFilter(f)} aria-pressed={filter === f}>{f}</button>)}
             </div>
             <span>03 PROJECTS / 03 DOMAINS</span>
           </div>
@@ -187,7 +187,7 @@ function App() {
                 <div className="pipeline-steps">
                   {["RECEIVE", "CLASSIFY", "ROUTE"].map((s,i)=><div className="pipeline-step" key={s}><span className="step-num">0{i+1}</span><div><b>{s}</b><small>{i===0?"Text received":i===1?"Intent signals detected":"Workflow selected"}</small></div><Check size={14}/></div>)}
                 </div>
-                <div className="route-result"><span>SELECTED ROUTE</span><strong>{analysis.route}</strong><p>{analysis.intent}</p></div>
+                <div className="route-result" aria-live="polite" aria-atomic="true"><span>SELECTED ROUTE</span><strong>{analysis.route}</strong><p>{analysis.intent}</p></div>
                 <div className="next-steps"><span>PROPOSED NEXT STEPS</span>{analysis.steps.map((s,i)=><div key={s}><b>0{i+1}</b>{s}</div>)}</div>
               </div>
             </div>
