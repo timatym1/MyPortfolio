@@ -68,12 +68,13 @@ function App() {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [activeProject, setActiveProject] = useState<Project | null>(null);
   const [prompt, setPrompt] = useState(examples[0]);
+  const [submittedPrompt, setSubmittedPrompt] = useState(examples[0]);
   const [ran, setRan] = useState(true);
   const [cleaning, setCleaning] = useState([true, true, false]);
   const [copied, setCopied] = useState(false);
   const [filter, setFilter] = useState("ALL");
 
-  const analysis = useMemo(() => analyseRequest(prompt), [prompt]);
+  const analysis = useMemo(() => analyseRequest(submittedPrompt), [submittedPrompt]);
   const visibleProjects = projects.filter(p => filter === "ALL" || p.type.includes(filter));
   const cleanedCount = cleaning.filter(Boolean).length;
   const email = "temirulanx@gmail.com";
@@ -162,8 +163,8 @@ function App() {
               <div className="play-input">
                 <label htmlFor="signal-input">01 / INCOMING REQUEST</label>
                 <textarea id="signal-input" value={prompt} onChange={e => {setPrompt(e.target.value);setRan(false);}} maxLength={240} placeholder="Describe a request or a problem..." />
-                <div className="prompt-examples"><span>TRY AN EXAMPLE</span>{examples.map((e,i)=><button key={i} onClick={()=>{setPrompt(e);setRan(true);}}>0{i+1}</button>)}</div>
-                <button className="run-button" onClick={()=>setRan(true)}><Play size={14} fill="currentColor"/> RUN ROUTER <ArrowUpRight size={15}/></button>
+                <div className="prompt-examples"><span>TRY AN EXAMPLE</span>{examples.map((e,i)=><button key={i} onClick={()=>{setPrompt(e);setSubmittedPrompt(e);setRan(true);}}>0{i+1}</button>)}</div>
+                <button className="run-button" onClick={()=>{setSubmittedPrompt(prompt);setRan(true);}}><Play size={14} fill="currentColor"/> RUN ROUTER <ArrowUpRight size={15}/></button>
                 <span className="demo-note">Illustrative rule-based demo — not a live AI model.</span>
               </div>
               <div className="pipeline">
