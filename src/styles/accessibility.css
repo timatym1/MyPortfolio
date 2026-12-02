@@ -1,0 +1,68 @@
+/* Accessibility refinements: readable microcopy, contrast, and usable controls. */
+:root { --muted: #a5b0a8; }
+button, a, input, textarea { touch-action: manipulation; }
+.menu-toggle, .case-button, .filter-tabs button, .prompt-examples button,
+.run-button, .email-button, .modal-head button, .modal-github {
+  min-height: 44px;
+}
+.clean-toggle { min-height: 56px; }
+.clean-toggle input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+}
+.clean-toggle input:focus-visible + i {
+  outline: 2px solid var(--lime);
+  outline-offset: 5px;
+}
+.project-modal:focus { outline: none; }
+.modal-head button { min-width: 44px; display: grid; place-items: center; }
+.filter-tabs button:focus-visible, .prompt-examples button:focus-visible,
+.menu-toggle:focus-visible, .case-button:focus-visible,
+.run-button:focus-visible, .email-button:focus-visible,
+.modal-head button:focus-visible, .modal-github:focus-visible {
+  outline: 2px solid var(--lime);
+  outline-offset: 3px;
+}
+/* The interface uses compact labels, but never sacrifices legibility for decoration. */
+.hero-topline, .hero-footer, .visual-head, .visual-foot, .section-top,
+.work-toolbar, .work-bottom, .project-card-top, .eyebrow, .nav-links a,
+.filter-tabs button, .case-button, .project-stack span, .modal-tags span,
+.modal-head, .modal-section > span, .playground-bar, .play-input label,
+.pipeline-head, .pipeline-step small, .step-num, .route-result > span,
+.next-steps > span, .next-steps > div, .playground-foot, .demo-note,
+.prompt-examples span, .prompt-examples button, .console-top,
+.data-table-wrap th, .data-table-wrap td, .console-metrics span,
+.console-caption, .principles span, .contact-top, .footer, .social-links a,
+.email-button, .visual-node, .visual-coord, .topbar-mid {
+  font-size: max(10px, 1em);
+}
+.project-stack span, .modal-tags span, .visual-node, .visual-coord,
+.pipeline-step small, .step-num, .console-metrics span, .console-caption,
+.principles span, .footer, .social-links a, .playground-foot,
+.prompt-examples span, .demo-note {
+  color: #a0aca3;
+}
+.section-top, .hero-topline, .hero-footer, .project-card-top,
+.work-toolbar, .work-bottom, .visual-head, .visual-foot,
+.console-top, .contact-top, .footer {
+  color: #a0aca3;
+}
+@media (max-width: 680px) {
+  .hero-topline, .hero-footer, .visual-head, .visual-foot, .section-top,
+  .work-toolbar, .work-bottom, .project-card-top, .eyebrow, .nav-links a,
+  .filter-tabs button, .case-button, .project-stack span, .modal-tags span,
+  .modal-head, .modal-section > span, .playground-bar, .play-input label,
+  .pipeline-head, .pipeline-step small, .step-num, .route-result > span,
+  .next-steps > span, .next-steps > div, .playground-foot, .demo-note,
+  .prompt-examples span, .prompt-examples button, .console-top,
+  .data-table-wrap th, .data-table-wrap td, .console-metrics span,
+  .console-caption, .principles span, .contact-top, .footer, .social-links a,
+  .email-button, .visual-node, .visual-coord, .topbar-mid {
+    font-size: max(11px, 1em);
+  }
+  .project-stack span, .modal-tags span { padding: 6px 8px; }
+  .menu-toggle { width: 44px; height: 44px; }
+}
