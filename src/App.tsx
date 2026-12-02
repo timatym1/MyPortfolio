@@ -1,7 +1,7 @@
 import { useMemo, useState } from "react";
 import {
-  ArrowDown, ArrowDownRight, ArrowRight, ArrowUpRight, Check, ChevronDown,
-  Copy, Database, Github, Layers3, Linkedin, Menu, MessageCircle, Play,
+  ArrowDown, ArrowDownRight, ArrowUpRight, Check,
+  Copy, Database, Github, Layers3, Menu, MessageCircle, Play,
   Radio, Sparkles, Terminal, X, Zap
 } from "lucide-react";
 
